@@ -1,0 +1,7 @@
+(require :asdf)
+(asdf:load-system "cl-gpu/mlx")
+(cl-gpu/mlx:with-array-scope ()
+  (let* ((x (cl-gpu/mlx:from-data '(1 2 3 4) '(2 2)))
+         (y (cl-gpu/mlx:matmul x (cl-gpu/mlx:transpose x))))
+    (cl-gpu/mlx:eval y)
+    (print (cl-gpu/mlx:to-vector y :evaluate nil))))

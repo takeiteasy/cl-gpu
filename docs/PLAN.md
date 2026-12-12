@@ -52,7 +52,8 @@ The [OpenCL runtime](opencl.md) implements the same device protocol as Metal. [L
 | f16/bf16 Level 1 and the mixed dots ([done](blas.md#element-types)) | [#40](https://github.com/communal-software/cl-gpu/issues/40) |
 | Complex routines; f64 routines; rotations | [#39](https://github.com/communal-software/cl-gpu/issues/39), [#55](https://github.com/communal-software/cl-gpu/issues/55), [#41](https://github.com/communal-software/cl-gpu/issues/41) |
 | Sub-array views of a `gpu-array` ([done](kernels.md#views)), for cl-tensor storage | [#57](https://github.com/communal-software/cl-gpu/issues/57) |
-| MLX for cl-inference, independent of cl-gpu | [cl-inference#43](https://github.com/communal-software/cl-inference/issues/43) |
+| Lazy MLX arrays and the cl-gpu kernel bridge | [Available](mlx.md) |
+| ONNX Runtime CPU sessions | [Available](onnx.md) |
 | Embeddable Metal header, body and access descriptors | [Available](kernel-parts.md) |
 | Strided axis reductions, softmax and RMSNorm | [Available](reductions.md) |
 | Broadcast elementwise operations and dtype conversion | [Available](elementwise.md) |
@@ -62,6 +63,43 @@ The [OpenCL runtime](opencl.md) implements the same device protocol as Metal. [L
 | Shared c32/c64 storage and complex strided operations | [Available](complex.md) |
 
 For operation and convenience API alignment, see [trivial-simd feature parity](trivial-simd-parity.md).
+
+## Modules
+
+### ONNX Runtime
+
+[`cl-gpu/onnx`](onnx.md) provides CPU graph execution through ONNX Runtime's C API. A small native bridge owns C API table access; Lisp owns resource wrappers and error translation.
+
+| Component | Status |
+|---|---|
+| CPU sessions and input/output metadata | Implemented |
+| F32, I32 and I64 tensors, scalar/empty shapes, storage slices | Implemented |
+| Native execution and run termination | Implemented |
+| Explicit resource ownership and offline fixtures | Implemented |
+| SBCL on macOS ARM64, ONNX Runtime 1.31.0 | Verified |
+
+Accelerator configuration, other element types, non-tensor model values and other Lisp/platform combinations are unverified or outside the binding's current interface. The inference integration's broader coverage is tracked in [cl-inference ONNX limitations](https://github.com/communal-software/cl-inference/issues/72).
+
+### MLX
+
+[`cl-gpu/mlx`](mlx.md) provides reusable lazy array bindings used by `cl-inference/mlx`.
+
+| Component | Status |
+|---|---|
+| Lazy arrays, fused inference blocks and execution | Implemented |
+| CPU/GPU scopes, errors and deterministic cleanup | Implemented |
+| Optional cl-gpu Metal kernels as lazy MLX operations | [Available](mlx-gpu.md) |
+| Device-side symmetric S8/F32 group-32 encoding and decoding | Implemented |
+| Native numerical tests and lazy graph examples | Implemented |
+| SBCL on macOS Apple Silicon, MLX v0.32.2 via mlx-c v0.7.0 | Verified |
+
+| Deferred capability | Ticket |
+|---|---|
+| Remaining array operations, reductions, linalg and FFT | [#110](https://github.com/takeiteasy/cl-gpu/issues/110) |
+| Graph transforms, differentiation and compilation | [#108](https://github.com/takeiteasy/cl-gpu/issues/108) |
+| Native file IO, memory controls, custom streams and async evaluation | [#109](https://github.com/takeiteasy/cl-gpu/issues/109) |
+
+Other Lisp implementations and platforms are not verified.
 
 ## Limitations
 

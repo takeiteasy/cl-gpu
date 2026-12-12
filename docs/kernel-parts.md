@@ -33,7 +33,7 @@ Pointer aliases and arithmetic participate in access analysis. Analysis conserva
 
 The body uses Metal's exact thread names, such as `thread_position_in_grid.x`. Hosts bind the listed attributes under those names. Static shared arrays stay at kernel scope, including cooperative zeroing and its barrier. Assigned scalar/vector values receive writable local copies.
 
-The optional `:printer` argument accepts an `embedded-msl-printer` subclass for host-specific parameter and storage adaptation. Standalone `kernel-source` and Metal runtime dispatch retain their usual signature and buffer layout. [cl-mlx/gpu](https://github.com/communal-software/cl-mlx/blob/trunk/docs/gpu.md) supplies the MLX binding and packed-vector adapter.[^host]
+The optional `:printer` argument accepts an `embedded-msl-printer` subclass for host-specific parameter and storage adaptation. Standalone `kernel-source` and Metal runtime dispatch retain their usual signature and buffer layout. [cl-gpu/mlx/gpu](mlx-gpu.md) supplies the MLX binding and packed-vector adapter.[^host]
 
 ## Limitations
 

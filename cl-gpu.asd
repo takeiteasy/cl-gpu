@@ -264,3 +264,55 @@
              (declare (ignore op component))
              (unless (uiop:symbol-call :cl-gpu/strided/opencl/tests :run-reduction-tests)
                (error "OpenCL reduction tests failed"))))
+
+(asdf:defsystem "cl-gpu/onnx"
+  :description "ONNX Runtime C API bindings for model inference"
+  :license "GPL-3.0-only"
+  :depends-on ("cffi" "uiop")
+  :serial t
+  :components ((:module "onnx" :serial t
+                :components ((:file "package") (:file "ffi") (:file "runtime"))))
+  :in-order-to ((asdf:test-op (asdf:test-op "cl-gpu/onnx/tests"))))
+
+(asdf:defsystem "cl-gpu/onnx/tests"
+  :depends-on ("cl-gpu/onnx" "fiveam" "bordeaux-threads")
+  :serial t
+  :components ((:file "tests/onnx-package") (:file "tests/onnx"))
+  :perform (asdf:test-op (op component)
+             (declare (ignore op component))
+             (unless (uiop:symbol-call :cl-gpu/onnx/tests :run-tests)
+               (error "cl-gpu ONNX tests failed"))))
+
+(asdf:defsystem "cl-gpu/mlx"
+  :description "MLX C API bindings for lazy array computation"
+  :license "GPL-3.0-only"
+  :depends-on ("cffi" "trivial-garbage" "bordeaux-threads")
+  :serial t
+  :components ((:module "mlx" :serial t
+                :components ((:file "package") (:file "ffi") (:file "arrays"))))
+  :in-order-to ((asdf:test-op (asdf:test-op "cl-gpu/mlx/tests"))))
+
+(asdf:defsystem "cl-gpu/mlx/tests"
+  :depends-on ("cl-gpu/mlx" "fiveam")
+  :serial t
+  :components ((:file "tests/mlx-package") (:file "tests/mlx"))
+  :perform (asdf:test-op (op component)
+             (declare (ignore op component))
+             (unless (uiop:symbol-call :cl-gpu/mlx/tests :run-tests)
+               (error "cl-gpu MLX tests failed"))))
+
+(asdf:defsystem "cl-gpu/mlx/gpu"
+  :description "cl-gpu DSL kernels as lazy MLX operations"
+  :license "GPL-3.0-only"
+  :depends-on ("cl-gpu/mlx" "cl-gpu")
+  :serial t
+  :components ((:file "mlx/gpu/package") (:file "mlx/gpu/printer") (:file "mlx/gpu/kernels"))
+  :in-order-to ((asdf:test-op (asdf:test-op "cl-gpu/mlx/gpu/tests"))))
+
+(asdf:defsystem "cl-gpu/mlx/gpu/tests"
+  :depends-on ("cl-gpu/mlx/gpu" "fiveam" "bordeaux-threads")
+  :components ((:file "tests/mlx-gpu"))
+  :perform (asdf:test-op (op component)
+             (declare (ignore op component))
+             (unless (uiop:symbol-call :cl-gpu/mlx/gpu/tests :run-tests)
+               (error "cl-gpu MLX GPU tests failed"))))
