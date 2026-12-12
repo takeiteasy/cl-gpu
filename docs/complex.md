@@ -91,9 +91,9 @@ Protocol tests cover validation and staged cleanup. Metal c32 and native OpenCL 
 
 ## Limitations
 
-- Complex kernel DSL types are separate; handwritten kernels use explicit vector storage ([#92](https://github.com/communal-software/cl-gpu/issues/92)).
-- Division's shared numerator exponent can underflow a much smaller component; full-range per-term scaling and stronger exceptional-value handling remain separate ([#93](https://github.com/communal-software/cl-gpu/issues/93)).
-- Complex BLAS and tensor integration remain separate ([#39](https://github.com/communal-software/cl-gpu/issues/39), [cl-tensor#28](https://github.com/communal-software/cl-tensor/issues/28)).
-- Native Metal f64 computation is unavailable; optional emulation remains separate ([#56](https://github.com/communal-software/cl-gpu/issues/56)).
+- Complex kernel DSL types are separate; handwritten kernels use explicit vector storage ([#92](https://github.com/takeiteasy/cl-gpu/issues/92)).
+- Division's shared numerator exponent can underflow a much smaller component; full-range per-term scaling and stronger exceptional-value handling remain separate ([#93](https://github.com/takeiteasy/cl-gpu/issues/93)).
+- Complex BLAS and tensor integration remain separate ([#39](https://github.com/takeiteasy/cl-gpu/issues/39), [cl-tensor#28](https://github.com/takeiteasy/cl-tensor/issues/28)).
+- Native Metal f64 computation is unavailable; optional emulation remains separate ([#56](https://github.com/takeiteasy/cl-gpu/issues/56)).
 
 [^arithmetic]: Arithmetic uses precise backend math in component precision. Multiplication uses direct component products. Zero-divisor and nonfinite division inputs use direct component formulas; their infinities, NaNs and signed zeros follow backend arithmetic rather than a C99 complex recovery policy. Arithmetic NaN payload preservation is unspecified. Very unequal division components have the ceiling described in [Limitations](#limitations).

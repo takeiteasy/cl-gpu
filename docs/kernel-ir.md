@@ -83,5 +83,5 @@ A loop has no value. Use `block` for a value.
 
 ## Limitations
 
-- Swizzles are read-only ([#22](https://github.com/communal-software/cl-gpu/issues/22)).
-- The IR allows vector arithmetic and one-argument broadcasts that CUDA needs helpers for ([#12](https://github.com/communal-software/cl-gpu/issues/12)).
+- Swizzles are read-only ([#22](https://github.com/takeiteasy/cl-gpu/issues/22)).
+- The IR allows vector arithmetic and one-argument broadcasts that CUDA needs helpers for ([#12](https://github.com/takeiteasy/cl-gpu/issues/12)).

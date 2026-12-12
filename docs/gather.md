@@ -65,10 +65,10 @@ Both suites run on SBCL, ECL and CCL. Protocol checks also load elementwise oper
 
 ## Limitations
 
-- Generic kernels decode O(rank) coordinates per element; axis coalescing and contiguous specialization are tracked in [#84](https://github.com/communal-software/cl-gpu/issues/84).
-- Irregular destination uniqueness can require O(result elements) host workspace ([#75](https://github.com/communal-software/cl-gpu/issues/75)).
-- Metadata uploads can wait for earlier Metal work ([#49](https://github.com/communal-software/cl-gpu/issues/49)).
-- Tensor `take` dispatch remains separate ([cl-tensor #30](https://github.com/communal-software/cl-tensor/issues/30)).
+- Generic kernels decode O(rank) coordinates per element; axis coalescing and contiguous specialization are tracked in [#84](https://github.com/takeiteasy/cl-gpu/issues/84).
+- Irregular destination uniqueness can require O(result elements) host workspace ([#75](https://github.com/takeiteasy/cl-gpu/issues/75)).
+- Metadata uploads can wait for earlier Metal work ([#49](https://github.com/takeiteasy/cl-gpu/issues/49)).
+- Tensor `take` dispatch remains separate ([cl-tensor #30](https://github.com/takeiteasy/cl-tensor/issues/30)).
 - f64, complex, bool and vector storage, host indices, boolean masks and scatter are outside this API. Execution uses Metal; other runtime backends are planned.
 
 [^execution]: Workspace is O(index count + result size), plus O(rank) layout metadata. Normalized indices use i64 storage; supplied destinations always use a full result staging buffer. Work is split into bounded launches. The Metal status read waits for preceding work on the device, including work queued by other operations.

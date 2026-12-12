@@ -139,8 +139,8 @@ A launch that fails on the GPU reports at the next wait on its device, not at th
 
 ## Limitations
 
-- A kernel error has no location when compiled from an editor buffer with `C-c C-c` ([#27](https://github.com/communal-software/cl-gpu/issues/27)).
-- Pipelines of a released device stay cached ([#18](https://github.com/communal-software/cl-gpu/issues/18)).
+- A kernel error has no location when compiled from an editor buffer with `C-c C-c` ([#27](https://github.com/takeiteasy/cl-gpu/issues/27)).
+- Pipelines of a released device stay cached ([#18](https://github.com/takeiteasy/cl-gpu/issues/18)).
 
 ## Backends
 

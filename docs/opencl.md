@@ -77,10 +77,10 @@ The core suite includes printer tests without loading OpenCL. The runtime suite 
 
 ## Limitations
 
-- Strided elementwise operations, conversions, reductions and normalization support native f64. Other higher-level operation parity, including gather helpers and expression device restrictions, remains separate ([operation parity](https://github.com/communal-software/cl-gpu/issues/86)).
+- Strided elementwise operations, conversions, reductions and normalization support native f64. Other higher-level operation parity, including gather helpers and expression device restrictions, remains separate ([operation parity](https://github.com/takeiteasy/cl-gpu/issues/86)).
 - Kernel `bf16`, images, samplers, SVM and OpenCL 2.x features are unsupported.
-- One queue lock serializes encoding; host staging adds memory allocation and copying ([runtime performance](https://github.com/communal-software/cl-gpu/issues/88)).
-- Released devices remain keys in the core kernel cache ([pipeline cache](https://github.com/communal-software/cl-gpu/issues/18)); their native OpenCL kernels are released.
+- One queue lock serializes encoding; host staging adds memory allocation and copying ([runtime performance](https://github.com/takeiteasy/cl-gpu/issues/88)).
+- Released devices remain keys in the core kernel cache ([pipeline cache](https://github.com/takeiteasy/cl-gpu/issues/18)); their native OpenCL kernels are released.
 
 [^errors]: `opencl-error` derives from `cl-gpu:gpu-error`; `opencl-compile-error` derives from `opencl-error`. Runtime API errors include their operation and numeric OpenCL status.
 [^local-memory]: The DSL accounts for static arrays from the kernel IR. Direct `device-launch` calls check the sum of dynamic local arguments plus the driver's reported static usage; that static report can be zero on PoCL.

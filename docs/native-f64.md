@@ -59,9 +59,9 @@ These suites require a native-f64 device and fail explicitly if none is selected
 
 ## Limitations
 
-- Native Metal f64 is unavailable. Optional software emulation is separate ([#56](https://github.com/communal-software/cl-gpu/issues/56)).
-- This surface excludes BLAS f64 ([Level 1](blas.md#limitations), [matrix operations](blas-matrices.md#limitations)), gather and fused expressions. Broader OpenCL operation parity remains separate ([#86](https://github.com/communal-software/cl-gpu/issues/86)).
-- The tensor adapter's f64 integration is separate ([cl-tensor#27](https://github.com/communal-software/cl-tensor/issues/27)).
+- Native Metal f64 is unavailable. Optional software emulation is separate ([#56](https://github.com/takeiteasy/cl-gpu/issues/56)).
+- This surface excludes BLAS f64 ([Level 1](blas.md#limitations), [matrix operations](blas-matrices.md#limitations)), gather and fused expressions. Broader OpenCL operation parity remains separate ([#86](https://github.com/takeiteasy/cl-gpu/issues/86)).
+- The tensor adapter's f64 integration is separate ([cl-tensor#27](https://github.com/takeiteasy/cl-tensor/issues/27)).
 - Kernel workgroups use 256 threads and must fit device/kernel limits. Reduction throughput and metadata-upload limits remain in [reduction limitations](reductions.md#limitations).
 
 [^storage]: Conversion kernels bind f16/bf16 buffers as private, non-owning u16 aliases with the same byte layout and owning-buffer lifetime. No full-size floating intermediate or host element staging is used. Alias protection may allocate device scratch.

@@ -1,6 +1,6 @@
 # BLAS matrices
 
-`sgemv` and `sgemm` run f32 matrix-vector and matrix-matrix products on [GPU arrays](kernels.md#arrays). Arguments and results follow [trivial-simd/blas](https://github.com/communal-software/trivial-simd/blob/trunk/docs/blas-level3.md). Vectors take the same increments and offsets as [Level 1](blas.md).
+`sgemv` and `sgemm` run f32 matrix-vector and matrix-matrix products on [GPU arrays](kernels.md#arrays). Arguments and results follow [trivial-simd/blas](https://github.com/takeiteasy/trivial-simd/blob/trunk/docs/blas-level3.md). Vectors take the same increments and offsets as [Level 1](blas.md).
 
 ```lisp
 (cl-gpu:with-gpu-array (a (cl-gpu:to-device #(1 2 3 4 5 6)))      ; 2x3, row-major
@@ -43,7 +43,7 @@
 | `:a-stride`, `:b-stride` | signed distance between inputs; 0 repeats one matrix |
 | `:c-stride` | signed distance between results; no two elements of the batch may coincide |
 
-Dimensions, bounds and overlaps are checked over the whole batch before any launch.[^4] The arguments and results match [trivial-simd/blas](https://github.com/communal-software/trivial-simd/blob/trunk/docs/blas-batches.md).
+Dimensions, bounds and overlaps are checked over the whole batch before any launch.[^4] The arguments and results match [trivial-simd/blas](https://github.com/takeiteasy/trivial-simd/blob/trunk/docs/blas-batches.md).
 
 ## Matrix views
 
@@ -87,10 +87,10 @@ Measured on an Apple M1 with SBCL.
 
 ## Limitations
 
-- f32 only ([#40](https://github.com/communal-software/cl-gpu/issues/40)). No complex routines ([#39](https://github.com/communal-software/cl-gpu/issues/39)) or other Level 2 and 3 routines.
-- Batches with a zero or negative stride skip MPS ([#47](https://github.com/communal-software/cl-gpu/issues/47)).
-- The DSL `sgemm` computes one element per thread ([#44](https://github.com/communal-software/cl-gpu/issues/44)); the DSL `sgemv` one row per thread ([#45](https://github.com/communal-software/cl-gpu/issues/45)).
-- MPS kernel objects are created on every call ([#46](https://github.com/communal-software/cl-gpu/issues/46)).
+- f32 only ([#40](https://github.com/takeiteasy/cl-gpu/issues/40)). No complex routines ([#39](https://github.com/takeiteasy/cl-gpu/issues/39)) or other Level 2 and 3 routines.
+- Batches with a zero or negative stride skip MPS ([#47](https://github.com/takeiteasy/cl-gpu/issues/47)).
+- The DSL `sgemm` computes one element per thread ([#44](https://github.com/takeiteasy/cl-gpu/issues/44)); the DSL `sgemv` one row per thread ([#45](https://github.com/takeiteasy/cl-gpu/issues/45)).
+- MPS kernel objects are created on every call ([#46](https://github.com/takeiteasy/cl-gpu/issues/46)).
 
 [^1]: The test is sufficient but not necessary: it refuses strides that interleave without sharing an element, such as row stride 3 and column stride 2 over a 2 by 2 view.
 [^2]: The test compares the lowest and highest index each operand reaches, so it also refuses disjoint views whose ranges interleave, such as the left and right halves of a row-major matrix. Inputs may overlap each other. Identical input and output views are refused.

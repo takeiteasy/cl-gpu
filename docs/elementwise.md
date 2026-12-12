@@ -49,7 +49,7 @@ Integer add, subtract, multiply, negate and abs wrap to the element width. Divis
 
 Ordinary calls queue device work. Integer division, float-to-integer conversion and clamp calls with view bounds read a small error flag and wait before returning. Data-dependent errors may leave some destination elements updated. Host transfers and `cl-gpu:synchronize` wait for queued work. Scratch and metadata storage follow the runtime's queued-buffer lifetime rules.
 
-The [cl-tensor device adapter](https://github.com/communal-software/cl-tensor/blob/trunk/docs/device.md) exposes elementwise operations through its tensor APIs.
+The [cl-tensor device adapter](https://github.com/takeiteasy/cl-tensor/blob/trunk/docs/device.md) exposes elementwise operations through its tensor APIs.
 
 ## Tests and example
 
@@ -63,9 +63,9 @@ Host tests cover layouts, validation, generated kernels, launch boundaries and c
 
 ## Limitations
 
-- Each nonempty call uploads layout metadata. Metal uploads wait for earlier device work ([#49](https://github.com/communal-software/cl-gpu/issues/49)).
-- Generic indexing uses O(rank) coordinate decoding per element; contiguous specialization and axis coalescing are tracked in [#76](https://github.com/communal-software/cl-gpu/issues/76).
-- Irregular destination uniqueness may require O(output elements) host workspace ([#75](https://github.com/communal-software/cl-gpu/issues/75)).
+- Each nonempty call uploads layout metadata. Metal uploads wait for earlier device work ([#49](https://github.com/takeiteasy/cl-gpu/issues/49)).
+- Generic indexing uses O(rank) coordinate decoding per element; contiguous specialization and axis coalescing are tracked in [#76](https://github.com/takeiteasy/cl-gpu/issues/76).
+- Irregular destination uniqueness may require O(output elements) host workspace ([#75](https://github.com/takeiteasy/cl-gpu/issues/75)).
 - Bool and ordinary vector elements are outside this API. Complex operations use the [documented subset](complex.md#operations). Native Metal f64 computation is unsupported; see the [support matrix](native-f64.md#support).
 
 [^math]: Kernels use precise math. Floating arithmetic and transcendental exceptional values follow the selected backend. OpenCL f64 kernels use precise math; comparisons involving NaN are false except `:ne`. Selection preserves the chosen value bits. Arithmetic does not promise NaN payload preservation. Sigmoid uses a sign-dependent formula to avoid exponential overflow; SiLU multiplies by sigmoid. GELU uses `0.5*x*(1+tanh(sqrt(2/pi)*(x+0.044715*x³)))`; its cubic intermediate may overflow. Floating results need not match CPU arithmetic bit for bit. Conversion has the explicit rules on its own page.

@@ -77,8 +77,8 @@ The `opencl-linux-x86-64` artifact contains setup, environment and test logs, in
 
 ## Limitations
 
-- Validation disables PoCL 5's integer divide-by-zero signal handler; kernel integer divisors must be nonzero ([host signal integration](https://github.com/communal-software/cl-gpu/issues/91)).
-- Automated Linux coverage uses SBCL on x86-64. The broader SBCL/ECL/CCL and Metal CI matrix remains separate ([CI matrix](https://github.com/communal-software/cl-gpu/issues/32)).
+- Validation disables PoCL 5's integer divide-by-zero signal handler; kernel integer divisors must be nonzero ([host signal integration](https://github.com/takeiteasy/cl-gpu/issues/91)).
+- Automated Linux coverage uses SBCL on x86-64. The broader SBCL/ECL/CCL and Metal CI matrix remains separate ([CI matrix](https://github.com/takeiteasy/cl-gpu/issues/32)).
 - PoCL CPU validation does not cover vendor GPU drivers. Higher-level operation support is described in [OpenCL limitations](opencl.md#limitations).
 
 [^versions]: The setup does not pin Ubuntu package or Quicklisp versions. Preserve the environment log when reporting results; reuse the recorded Quicklisp distribution and package versions when reproducing a specific environment.

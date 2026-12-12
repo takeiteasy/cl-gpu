@@ -22,7 +22,7 @@ On macOS, the Metal runtime has its own tests:
 sbcl --noinform --non-interactive --eval '(asdf:test-system "cl-gpu/metal")'
 ```
 
-The BLAS routines are tested against [trivial-simd/blas](https://github.com/communal-software/trivial-simd) on a Metal device:
+The BLAS routines are tested against [trivial-simd/blas](https://github.com/takeiteasy/trivial-simd) on a Metal device:
 
 ```sh
 sbcl --noinform --non-interactive --eval '(asdf:test-system "cl-gpu/blas")'

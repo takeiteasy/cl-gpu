@@ -36,6 +36,6 @@ The script validates each case against an independent host reference. Warm timin
 
 - First-call timings include kernel preparation, but the compiler's persistent cache and composed-operation kernels can be shared with earlier runs/cases. They are first invocations, not guaranteed uncached compilation timings.
 - These results cover one device, dtype and shape; they establish no general speedup guarantee.
-- Full-shape reduction temporaries and masks remain tracked in [#83](https://github.com/communal-software/cl-gpu/issues/83).
+- Full-shape reduction temporaries and masks remain tracked in [#83](https://github.com/takeiteasy/cl-gpu/issues/83).
 
 [^measurement]: Plans are constructed outside timing. Expression allocating/destination cases share a plan, so the destination case can reuse computation pipelines. Composed operations use the existing elementwise/reduction caches. Timed calls include Lisp scheduling and buffer allocation; host validation does not. The complete-call timer uses `get-internal-real-time`.

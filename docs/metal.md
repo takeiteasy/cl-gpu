@@ -84,10 +84,10 @@ The shim links MetalPerformanceShaders. With `cl-gpu/blas` loaded, `device-gemm`
 
 ## Limitations
 
-- The stream commits after a fixed 64 dispatches ([#48](https://github.com/communal-software/cl-gpu/issues/48)).
-- Host access waits for the whole device, not only the dispatches that use the buffer ([#49](https://github.com/communal-software/cl-gpu/issues/49)).
-- One lock guards each device's stream ([#50](https://github.com/communal-software/cl-gpu/issues/50)).
-- Private transfers share one staging buffer per device, and each upload first waits for the device ([#51](https://github.com/communal-software/cl-gpu/issues/51)).
+- The stream commits after a fixed 64 dispatches ([#48](https://github.com/takeiteasy/cl-gpu/issues/48)).
+- Host access waits for the whole device, not only the dispatches that use the buffer ([#49](https://github.com/takeiteasy/cl-gpu/issues/49)).
+- One lock guards each device's stream ([#50](https://github.com/takeiteasy/cl-gpu/issues/50)).
+- Private transfers share one staging buffer per device, and each upload first waits for the device ([#51](https://github.com/takeiteasy/cl-gpu/issues/51)).
 
 ## Errors
 

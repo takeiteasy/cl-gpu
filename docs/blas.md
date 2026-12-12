@@ -1,6 +1,6 @@
 # BLAS
 
-`cl-gpu/blas` runs the BLAS Level 1 routines on [GPU arrays](kernels.md#arrays), in f32, f16 and bf16. Matrix products are on the [matrices](blas-matrices.md) page. Names, arguments and results follow [trivial-simd/blas](https://github.com/communal-software/trivial-simd/blob/trunk/docs/blas.md).
+`cl-gpu/blas` runs the BLAS Level 1 routines on [GPU arrays](kernels.md#arrays), in f32, f16 and bf16. Matrix products are on the [matrices](blas-matrices.md) page. Names, arguments and results follow [trivial-simd/blas](https://github.com/takeiteasy/trivial-simd/blob/trunk/docs/blas.md).
 
 ```lisp
 (asdf:load-system "cl-gpu/blas")
@@ -70,9 +70,9 @@ A span is `n` elements from the offset, `|inc|` apart. A negative increment visi
 
 ## Limitations
 
-- No f64 routines ([#55](https://github.com/communal-software/cl-gpu/issues/55)): Metal has no f64. No rotations ([#41](https://github.com/communal-software/cl-gpu/issues/41)) or complex routines ([#39](https://github.com/communal-software/cl-gpu/issues/39)).
+- No f64 routines ([#55](https://github.com/takeiteasy/cl-gpu/issues/55)): Metal has no f64. No rotations ([#41](https://github.com/takeiteasy/cl-gpu/issues/41)) or complex routines ([#39](https://github.com/takeiteasy/cl-gpu/issues/39)).
 - `gemv` and `gemm`, including batches, are on the [matrices](blas-matrices.md) page.
-- Reductions allocate a partials array per call ([#43](https://github.com/communal-software/cl-gpu/issues/43)).
+- Reductions allocate a partials array per call ([#43](https://github.com/takeiteasy/cl-gpu/issues/43)).
 - `isamax` of data holding NaN is not defined.
 
 [^1]: Each group of 256 threads reduces its share in shared memory and the host combines at most 256 partial results, summing in double precision. `snrm2` keeps a (scale, sum of squares) pair as LAPACK does, so squares of very large or small values do not overflow or vanish.

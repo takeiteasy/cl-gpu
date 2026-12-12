@@ -45,6 +45,6 @@ Destination forms accept a matching view and return it. Its logical elements mus
 
 ## Limitations
 
-- Irregular output layouts may require O(output elements) host workspace to verify uniqueness ([#75](https://github.com/communal-software/cl-gpu/issues/75)). Ordinary row-major, transposed, padded and reversed layouts use an arithmetic check.
+- Irregular output layouts may require O(output elements) host workspace to verify uniqueness ([#75](https://github.com/takeiteasy/cl-gpu/issues/75)). Ordinary row-major, transposed, padded and reversed layouts use an arithmetic check.
 
 [^aliases]: Alias detection compares reachable ranges on the owning GPU array. Interleaved but disjoint ranges may use scratch unnecessarily. Exact in-place calls and overlaps spanning different reduction groups also use scratch.
