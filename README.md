@@ -1,6 +1,10 @@
 # cl-gpu
 
+> [!WARNING]
 > **Work in progress.** This project is under development; expect missing features and breaking changes.
+
+> [!NOTE]
+> This project was made largely or entirely with AI.
 
 S-expression GPU kernel DSL for Common Lisp with Metal, OpenCL and CUDA\* backends.
 
